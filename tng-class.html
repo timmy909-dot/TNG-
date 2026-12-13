@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TNG 클래스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F5F6FB; --surface:#FFFFFF; --ink:#1B1B2F; --muted:#5A5D78; --line:#DADCEB;
+  --blue:#2B3FE0; --on-blue:#FFFFFF; --yellow:#FFD84D; --mint:#BFEBD8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#12132A;--surface:#1C1E3D;--ink:#F1F2FA;--muted:#A6A9C9;--line:#2F3260;--blue:#7C8BFF;--on-blue:#12132A;--mint:#2E5F52}
+}
+:root[data-theme="dark"]{--bg:#12132A;--surface:#1C1E3D;--ink:#F1F2FA;--muted:#A6A9C9;--line:#2F3260;--blue:#7C8BFF;--on-blue:#12132A;--mint:#2E5F52}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans KR",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:"Black Han Sans",sans-serif;font-size:26px;letter-spacing:.02em}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:24px;font-weight:500}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.hero{padding:56px 0 72px;position:relative}
+.hero h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(46px,10vw,112px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparent 92%);padding:0 .08em}
+.hero p{max-width:34em;font-size:18px;color:var(--muted);margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border-radius:12px;padding:14px 26px;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--blue);color:var(--on-blue)}
+.btn.ghost{border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.hero .stamp{position:absolute;right:20px;top:36px;width:132px;height:132px;border-radius:50%;background:var(--mint);display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.35;transform:rotate(12deg)}
+@media(max-width:820px){.hero .stamp{display:none}}
+@media(max-width:640px){nav{gap:16px}}
+
+section{padding:48px 0}
+h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:32px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.card:hover{border-color:var(--blue)}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;font-family:"Black Han Sans",sans-serif;font-size:44px;color:#1B1B2F;position:relative;background-size:cover;background-position:center}
+.thumb .play{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:20px;font-family:sans-serif}
+.card .body{padding:16px 18px 20px}
+.card h3{margin:0 0 6px;font-size:18px;line-height:1.4}
+.card .desc{color:var(--muted);font-size:14px;margin:0 0 10px}
+.card .meta{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);padding:32px;border:2px dashed var(--line);border-radius:16px;text-align:center}
+
+.band{background:var(--blue);color:var(--on-blue);border-radius:24px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.band h2{margin:0;font-size:30px}
+.band p{margin:6px 0 0;opacity:.9;max-width:34em}
+.band .btn{background:var(--yellow);color:#1B1B2F}
+
+dialog{width:min(860px,94vw);border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,10,30,.7)}
+.player{aspect-ratio:16/9;background:#000;display:grid;place-items:center;color:#fff}
+.player iframe,.player video{width:100%;height:100%;border:0}
+.dbody{padding:20px 24px 24px}
+.dbody h3{margin:0 0 6px;font-size:22px}
+.dbody p{margin:0 0 10px;color:var(--muted)}
+.close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:48px}
+@media(prefers-reduced-motion:no-preference){.hero h1 .hl{animation:mark .9s .2s both ease-out;background-size:100% 100%}@keyframes mark{from{background-size:0 100%}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">TNG<span>.</span>클래스</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#lectures">강의</a>
+      <a href="#about">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="stamp" aria-hidden="true">누구나<br>무료로<br>볼 수 있어요</div>
+      <h1>배우고 싶던 걸,<br><span class="hl">오늘부터.</span></h1>
+      <p>T&G 개발팀이 만든 학습 프로그램입니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://tg-ar.pages.dev/" target="_blank" rel="noopener">우리 학교 시간표 보러가기</a>
+        <a class="btn ghost" href="#lectures">강의 보러가기</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="lectures">
+    <div class="wrap">
+      <h2>올라온 강의</h2>
+      <div class="grid" id="lectureGrid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>비영리로 운영합니다</h2>
+          <p>TNG 클래스는 이익을 목적으로 하지 않습니다. 모든 강의는 무료로 공개되며, 누구나 자유롭게 볼 수 있습니다.</p>
+        </div>
+        <a class="btn" href="https://tg-ar.pages.dev/" target="_blank" rel="noopener">시간표 보러가기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 T&G 개발팀 · TNG 클래스 · 비영리 프로젝트</div>
+</footer>
+
+<dialog id="dlg" aria-label="강의 보기">
+  <button class="close" id="dlgClose" aria-label="닫기">✕</button>
+  <div class="player" id="player"></div>
+  <div class="dbody"><h3 id="dTitle"></h3><p id="dDesc"></p><div class="meta" id="dMeta" style="color:var(--muted);font-size:14px"></div><p style="margin:12px 0 0"><a id="dLink" href="#" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700" hidden>YouTube에서 열기 ↗</a></p></div>
+</dialog>
+
+<script>
+/* ▼ 강의는 여기에 추가하세요 (맨 위가 가장 최신) ▼
+   새 강의를 올리려면 아래처럼 한 줄(중괄호 { } 하나)을 맨 위에 추가하세요.
+   youtube: 유튜브 영상 ID. https://youtu.be/XPUVB2YE-jo 라면 "XPUVB2YE-jo" 부분입니다.
+   video:   mp4 같은 영상 파일 주소 (유튜브를 쓰면 비워 두세요) */
+const LECTURES = [
+  { title: "[중1 수학] 소수와 합성수", desc: "약수의 개수로 소수와 합성수를 구분하고, 에라토스테네스의 체로 50 이하의 소수를 찾아봅니다. 확인 문제 3개 포함.", author: "T&G 개발팀", date: "2026-12-13", youtube: "XPUVB2YE-jo", video: "" }
+];
+/* ▲ 여기까지 ▲ */
+
+const colors = ["#FFD84D", "#BFEBD8", "#C9D0FF", "#FFB4A8"];
+const grid = document.getElementById("lectureGrid");
+const dlg = document.getElementById("dlg");
+const player = document.getElementById("player");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+if (!LECTURES.length) {
+  grid.appendChild(el("div", "empty", "아직 올라온 강의가 없습니다. 곧 새 강의가 올라올 예정입니다."));
+}
+
+LECTURES.forEach((l, i) => {
+  const card = el("button", "card");
+  card.type = "button";
+  const thumb = el("div", "thumb");
+  if (l.youtube) {
+    thumb.style.backgroundImage = "url(https://i.ytimg.com/vi/" + encodeURIComponent(l.youtube) + "/hqdefault.jpg)";
+  } else {
+    thumb.style.background = colors[i % colors.length];
+    if (!l.video) thumb.appendChild(el("span", null, "TNG"));
+  }
+  if (l.youtube || l.video) thumb.appendChild(el("span", "play", "▶"));
+  const body = el("div", "body");
+  body.append(el("h3", null, l.title), el("p", "desc", l.desc), el("div", "meta", l.author + " · " + l.date));
+  card.append(thumb, body);
+  card.addEventListener("click", () => open(l));
+  grid.appendChild(card);
+});
+
+function open(l) {
+  player.textContent = "";
+  if (l.youtube) {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube.com/embed/" + encodeURIComponent(l.youtube);
+    f.allow = "accelerometer; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.title = l.title;
+    player.appendChild(f);
+  } else if (l.video) {
+    const v = document.createElement("video");
+    v.src = l.video; v.controls = true; v.playsInline = true;
+    player.appendChild(v);
+  } else {
+    player.textContent = "영상 준비 중입니다.";
+  }
+  document.getElementById("dTitle").textContent = l.title;
+  document.getElementById("dDesc").textContent = l.desc;
+  document.getElementById("dMeta").textContent = l.author + " · " + l.date;
+  const dl = document.getElementById("dLink");
+  dl.hidden = !l.youtube;
+  if (l.youtube) dl.href = "https://youtu.be/" + encodeURIComponent(l.youtube);
+  dlg.showModal();
+}
+function closeDlg() { dlg.close(); player.textContent = ""; }
+document.getElementById("dlgClose").addEventListener("click", closeDlg);
+dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
+dlg.addEventListener("close", () => { player.textContent = ""; });
+</script>
+</body>
+</html>
